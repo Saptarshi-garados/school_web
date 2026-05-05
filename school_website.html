@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern School Website</title>
+    <style>
+        /* ===== GENERAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        /* Hover effect on navigation links */
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        #home p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease;
+        }
+
+        /* Welcome button animation */
+        #welcomeBtn {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #welcomeBtn:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        #welcomeBtn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background-color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        #about h2,
+        #courses h2,
+        #contact h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #764ba2;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        #courses {
+            background-color: #f4f4f4;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .course-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        /* Hover effect on course cards */
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-top-color: #764ba2;
+        }
+
+        .course-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background-color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        /* Form styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        form label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        form input,
+        form textarea {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Input focus effect */
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Submit button */
+        form button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Submit button hover effect */
+        form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        form button:active {
+            transform: translateY(0);
+        }
+
+        /* Form validation messages */
+        .error {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        #formMessage {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            display: none;
+        }
+
+        #formMessage.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        #formMessage.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        /* Tablet screens (768px and below) */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            #home h1 {
+                font-size: 2rem;
+            }
+
+            #home p {
+                font-size: 1.2rem;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .courses-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile screens (480px and below) */
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav a {
+                display: block;
+                padding: 0.5rem;
+                text-align: center;
+            }
+
+            #home {
+                padding: 3rem 1rem;
+                min-height: 50vh;
+            }
+
+            #home h1 {
+                font-size: 1.5rem;
+            }
+
+            #home p {
+                font-size: 1rem;
+            }
+
+            #about,
+            #courses,
+            #contact {
+                padding: 2rem 1rem;
+            }
+
+            #about h2,
+            #courses h2,
+            #contact h2 {
+                font-size: 1.5rem;
+            }
+
+            #welcomeBtn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            form label {
+                font-size: 0.9rem;
+            }
+
+            form input,
+            form textarea {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER WITH NAVIGATION -->
+    <header>
+        <nav>
+            <ul>
+                <!-- Navigation links that smoothly scroll to sections -->
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h1>Welcome to Our School</h1>
+        <p>Discover inspiring learning opportunities</p>
+        <!-- Interactive welcome button -->
+        <button id="welcomeBtn">Click for a Welcome Message</button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>
+            Our school is dedicated to providing high-quality education and fostering a culture of excellence,
+            innovation, and inclusivity. We believe in nurturing not just academic excellence but also developing
+            critical thinking skills and character building in our students. With experienced faculty and modern facilities,
+            we create an environment where every student can thrive and reach their full potential.
+        </p>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section id="courses">
+        <h2>Our Courses</h2>
+        <div class="courses-container">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <h3>📐 Mathematics</h3>
+                <p>
+                    Master fundamental to advanced mathematical concepts including algebra, geometry,
+                    calculus, and statistics. Build problem-solving skills essential for STEM fields.
+                </p>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <h3>🔬 Science</h3>
+                <p>
+                    Explore the wonders of physics, chemistry, and biology. Conduct experiments and
+                    understand the principles that govern our world through hands-on learning.
+                </p>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+                <h3>📚 Literature</h3>
+                <p>
+                    Develop communication and analytical skills through reading and writing. Explore
+                    classic and contemporary literature while improving your English language proficiency.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <!-- Contact form with validation -->
+            <form id="contactForm">
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    <span class="error" id="nameError">Please enter a valid name (at least 2 characters)</span>
+                </div>
+
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    <span class="error" id="emailError">Please enter a valid email address</span>
+                </div>
+
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Enter your message here..."></textarea>
+                    <span class="error" id="messageError">Message must be at least 10 characters</span>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit">Send Message</button>
+            </form>
+
+            <!-- Success/Error message display -->
+            <div id="formMessage"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Modern School. All rights reserved.</p>
+        <p>Excellence in Education | Building Future Leaders</p>
+    </footer>
+
+    <!-- JAVASCRIPT CODE FOR INTERACTIVITY -->
+    <script>
+        // ===== WELCOME BUTTON FUNCTIONALITY =====
+        document.getElementById('welcomeBtn').addEventListener('click', function() {
+            alert('🎉 Welcome to Our School! We are excited to have you here. Feel free to explore our courses and get in touch with us!');
+        });
+
+        // ===== FORM VALIDATION AND SUBMISSION =====
+        const form = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', function(event) {
+            // Prevent default form submission
+            event.preventDefault();
+
+            // Get form input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Clear previous error messages
+            document.getElementById('nameError').classList.remove('show');
+            document.getElementById('emailError').classList.remove('show');
+            document.getElementById('messageError').classList.remove('show');
+            formMessage.classList.remove('success', 'error');
+
+            // Validation flag
+            let isValid = true;
+
+            // Validate name (at least 2 characters)
+            if (name.length < 2) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate email using regex pattern
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate message (at least 10 characters)
+            if (message.length < 10) {
+                document.getElementById('messageError').classList.add('show');
+                isValid = false;
+            }
+
+            // If all validations pass, show success message
+            if (isValid) {
+                formMessage.textContent = `✅ Thank you, ${name}! Your message has been sent successfully. We will get back to you soon at ${email}.`;
+                formMessage.classList.add('success');
+
+                // Reset form fields
+                form.reset();
+
+                // Optional: Hide success message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.remove('success');
+                }, 5000);
+            } else {
+                // Show error message if validation fails
+                formMessage.textContent = '❌ Please correct the errors above and try again.';
+                formMessage.classList.add('error');
+            }
+        });
+
+        // ===== SMOOTH SCROLLING FOR NAVIGATION LINKS =====
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
